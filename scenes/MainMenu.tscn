@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://b8fyy632fqhhj"]
+
+[ext_resource type="Texture2D" uid="uid://botoboisyan25" path="res://assets/backgrounds/menu_title_screen.png" id="1_bg"]
+[ext_resource type="Texture2D" uid="uid://c7moyj37lanon" path="res://assets/ui/play_button.png" id="2_play"]
+[ext_resource type="Texture2D" uid="uid://cw3fs3cllcrbi" path="res://assets/ui/quit_button.png" id="3_quit"]
+[ext_resource type="Script" uid="uid://b5j435vf26rty" path="res://scripts/main_menu.gd" id="4_script"]
+[ext_resource type="Texture2D" uid="uid://1qixnaqafurm" path="res://assets/ui/level_select_button_placeholder.png" id="5_level"]
+[ext_resource type="Texture2D" uid="uid://dmdcbm6xuuc1m" path="res://assets/ui/about_button_placeholder.png" id="6_about"]
+
+[node name="MainMenu" type="Control" unique_id=150228359]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=351103883]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=405722188]
+modulate = Color(1.0778358, 1.2644589, 1.3266667, 0.85490197)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -201.0
+offset_top = -336.0
+offset_right = 59.0
+offset_bottom = -249.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.1999975, 1.1999975)
+tooltip_text = "Start a new campaign"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_play")
+texture_pressed = ExtResource("2_play")
+texture_hover = ExtResource("2_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuitButton" type="TextureButton" parent="." unique_id=527570875]
+modulate = Color(1.0778358, 1.2644589, 1.3266667, 0.85490197)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = -336.0
+offset_right = 402.0
+offset_bottom = -249.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.1999975, 1.1999975)
+tooltip_text = "Quit the game"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_quit")
+texture_pressed = ExtResource("3_quit")
+texture_hover = ExtResource("3_quit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LevelSelectButton" type="TextureButton" parent="." unique_id=740205321]
+modulate = Color(1, 1, 1, 0.85490197)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -240.0
+offset_right = 248.0
+offset_bottom = -159.0
+grow_horizontal = 2
+grow_vertical = 0
+tooltip_text = "Choose an unlocked stage"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_level")
+texture_pressed = ExtResource("5_level")
+texture_hover = ExtResource("5_level")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AboutButton" type="TextureButton" parent="." unique_id=740205322]
+modulate = Color(1, 1, 1, 0.85490197)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -169.0
+offset_right = 248.0
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 0
+tooltip_text = "About The Last Ark"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_about")
+texture_pressed = ExtResource("6_about")
+texture_hover = ExtResource("6_about")
+ignore_texture_size = true
+stretch_mode = 5

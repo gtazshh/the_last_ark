@@ -1,0 +1,319 @@
+[gd_scene format=3 uid="uid://bdmijoy8mpidg"]
+
+[ext_resource type="Texture2D" uid="uid://bhiahs3mvffkc" path="res://assets/backgrounds/stage3_core_chamber.png" id="1_bg"]
+[ext_resource type="Script" uid="uid://b2eokidmcdlxn" path="res://scripts/dr_dylan.gd" id="2_player_script"]
+[ext_resource type="SpriteFrames" uid="uid://bvhctk2c4yi4" path="res://assets/characters/ProfDylanFrames.tres" id="3_frames"]
+[ext_resource type="Script" uid="uid://b7oqrmbyg753r" path="res://scripts/interactable.gd" id="4_interactable"]
+[ext_resource type="Script" uid="uid://dou7l0bkhrrki" path="res://scripts/electric_hazard.gd" id="5_hazard"]
+[ext_resource type="Script" uid="uid://of3yxl6yfij4" path="res://scripts/stage3.gd" id="6_stage_script"]
+[ext_resource type="Texture2D" uid="uid://dudossbuaqqey" path="res://assets/items/lever_off.png" id="7_lever_off"]
+[ext_resource type="Texture2D" uid="uid://bi223k4insb6h" path="res://assets/items/lever_on.png" id="9_lever_on"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3yvsl"]
+size = Vector2(813, 261.25)
+
+[sub_resource type="RectangleShape2D" id="TerminalHazardShape"]
+size = Vector2(230, 66)
+
+[sub_resource type="CircleShape2D" id="TerminalHazardInteractionShape"]
+radius = 140.22838
+
+[sub_resource type="CircleShape2D" id="LeverRadius"]
+radius = 92.0
+
+[sub_resource type="CircleShape2D" id="CoreRadius"]
+radius = 347.90802
+
+[sub_resource type="RectangleShape2D" id="BoundaryH"]
+size = Vector2(2508, 44)
+
+[sub_resource type="RectangleShape2D" id="BoundaryV"]
+size = Vector2(44, 1412)
+
+[sub_resource type="CircleShape2D" id="CoreObstacle"]
+radius = 205.0
+
+[sub_resource type="RectangleShape2D" id="TerminalHazardBlockerShape"]
+size = Vector2(317, 66)
+
+[sub_resource type="CapsuleShape2D" id="PlayerCapsule"]
+radius = 7.326233
+height = 36.948486
+
+[sub_resource type="CircleShape2D" id="InteractRadius"]
+radius = 52.0
+
+[node name="Stage3" type="Node2D" unique_id=895590786]
+y_sort_enabled = true
+script = ExtResource("6_stage_script")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1605914602]
+z_index = -10
+scale = Vector2(0.61197907, 0.6119791)
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="WorldObjects" type="Node2D" parent="." unique_id=1243696885]
+y_sort_enabled = true
+
+[node name="CoreDiagnosticTerminal" type="Area2D" parent="WorldObjects" unique_id=216394599]
+position = Vector2(350, 300)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 12
+prompt_text = "Run Core Diagnostic Scan  •  Costs 20 Energy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CoreDiagnosticTerminal" unique_id=184147305]
+position = Vector2(170, 112)
+shape = SubResource("RectangleShape2D_3yvsl")
+
+[node name="CoreTerminalElectricHazard" type="Area2D" parent="WorldObjects" unique_id=2011400001]
+position = Vector2(350, 445)
+collision_layer = 4
+script = ExtResource("5_hazard")
+hazard_size = Vector2(230, 66)
+pulse_speed = 12.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CoreTerminalElectricHazard" unique_id=2011400002]
+position = Vector2(175, 243)
+shape = SubResource("TerminalHazardShape")
+
+[node name="TerminalHazardControl" type="Area2D" parent="WorldObjects" unique_id=2011400003]
+position = Vector2(350, 445)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 15
+prompt_text = "Neutralize the electrical hazard below the terminal with Insulation Gloves"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/TerminalHazardControl" unique_id=2011400004]
+position = Vector2(282, 164)
+shape = SubResource("TerminalHazardInteractionShape")
+
+[node name="LeverAuxiliary" type="Area2D" parent="WorldObjects" unique_id=1877412356]
+position = Vector2(342, 931)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 13
+prompt_text = "Activate Auxiliary Power  •  First in sequence"
+data_id = "auxiliary"
+
+[node name="LeverVisualRoot" type="Node2D" parent="WorldObjects/LeverAuxiliary" unique_id=19051501]
+
+[node name="LeverOffSprite" type="Sprite2D" parent="WorldObjects/LeverAuxiliary/LeverVisualRoot" unique_id=2029985445]
+position = Vector2(-7.0000076, -45.000023)
+scale = Vector2(0.11958641, 0.1195864)
+texture = ExtResource("7_lever_off")
+
+[node name="LeverOnSprite" type="Sprite2D" parent="WorldObjects/LeverAuxiliary/LeverVisualRoot" unique_id=1083966812]
+visible = false
+position = Vector2(-4.657424, 41.511806)
+scale = Vector2(0.11838788, 0.11838786)
+texture = ExtResource("9_lever_on")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/LeverAuxiliary" unique_id=1378586764]
+position = Vector2(-2.9999998, 21.999998)
+scale = Vector2(1.1588333, 1.1588333)
+shape = SubResource("LeverRadius")
+
+[node name="LeverCooling" type="Area2D" parent="WorldObjects" unique_id=710253437]
+position = Vector2(502, 931)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 13
+prompt_text = "Activate Cooling System  •  Second in sequence"
+data_id = "cooling"
+
+[node name="LeverVisualRoot" type="Node2D" parent="WorldObjects/LeverCooling" unique_id=579687673]
+
+[node name="LeverOffSprite" type="Sprite2D" parent="WorldObjects/LeverCooling/LeverVisualRoot" unique_id=1150020571]
+position = Vector2(-7.0000076, -45.000023)
+scale = Vector2(0.11958641, 0.1195864)
+texture = ExtResource("7_lever_off")
+
+[node name="LeverOnSprite" type="Sprite2D" parent="WorldObjects/LeverCooling/LeverVisualRoot" unique_id=1682089345]
+visible = false
+position = Vector2(-4.657424, 41.511806)
+scale = Vector2(0.11838788, 0.11838786)
+texture = ExtResource("9_lever_on")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/LeverCooling" unique_id=106686478]
+position = Vector2(-5, 22)
+scale = Vector2(1.1263149, 1.1263149)
+shape = SubResource("LeverRadius")
+
+[node name="LeverMainGenerator" type="Area2D" parent="WorldObjects" unique_id=2117591544]
+position = Vector2(662, 931)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 13
+prompt_text = "Activate Main Generator  •  Third in sequence"
+data_id = "main_generator"
+
+[node name="LeverVisualRoot" type="Node2D" parent="WorldObjects/LeverMainGenerator" unique_id=2113681240]
+
+[node name="LeverOffSprite" type="Sprite2D" parent="WorldObjects/LeverMainGenerator/LeverVisualRoot" unique_id=519959243]
+position = Vector2(-7.0000076, -45.000023)
+scale = Vector2(0.11958641, 0.1195864)
+texture = ExtResource("7_lever_off")
+
+[node name="LeverOnSprite" type="Sprite2D" parent="WorldObjects/LeverMainGenerator/LeverVisualRoot" unique_id=1646656408]
+visible = false
+position = Vector2(-4.657424, 41.511806)
+scale = Vector2(0.11838788, 0.11838786)
+texture = ExtResource("9_lever_on")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/LeverMainGenerator" unique_id=1853925000]
+scale = Vector2(1.1161404, 1.1161404)
+shape = SubResource("LeverRadius")
+
+[node name="LeverCoreConnection" type="Area2D" parent="WorldObjects" unique_id=618330207]
+position = Vector2(822, 931)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 13
+prompt_text = "Activate Core Connection  •  Final in sequence"
+data_id = "core_connection"
+
+[node name="LeverVisualRoot" type="Node2D" parent="WorldObjects/LeverCoreConnection" unique_id=1322104701]
+
+[node name="LeverOffSprite" type="Sprite2D" parent="WorldObjects/LeverCoreConnection/LeverVisualRoot" unique_id=985943455]
+position = Vector2(-7.0000076, -45.000023)
+scale = Vector2(0.11958641, 0.1195864)
+texture = ExtResource("7_lever_off")
+
+[node name="LeverOnSprite" type="Sprite2D" parent="WorldObjects/LeverCoreConnection/LeverVisualRoot" unique_id=999887586]
+visible = false
+position = Vector2(-4.657424, 41.511806)
+scale = Vector2(0.11838788, 0.11838786)
+texture = ExtResource("9_lever_on")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/LeverCoreConnection" unique_id=1987434783]
+position = Vector2(1.0000001, 15.000002)
+scale = Vector2(1.1283178, 1.1283178)
+shape = SubResource("LeverRadius")
+
+[node name="CoreActivation" type="Area2D" parent="WorldObjects" unique_id=789798536]
+position = Vector2(1254, 905)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 14
+prompt_text = "Activate the Core Reactor to complete the mission"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CoreActivation" unique_id=463293356]
+position = Vector2(180, -277)
+shape = SubResource("CoreRadius")
+
+[node name="WorldBounds" type="Node2D" parent="." unique_id=232462414]
+
+[node name="TopBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=881413292]
+position = Vector2(1254, 22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/TopBoundary" unique_id=193695772]
+shape = SubResource("BoundaryH")
+
+[node name="BottomBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1685242181]
+position = Vector2(1254, 1390)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/BottomBoundary" unique_id=203364270]
+shape = SubResource("BoundaryH")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=823470271]
+position = Vector2(22, 706)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/LeftBoundary" unique_id=133134697]
+shape = SubResource("BoundaryV")
+
+[node name="RightBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=9327172]
+position = Vector2(2486, 706)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/RightBoundary" unique_id=1233033473]
+shape = SubResource("BoundaryV")
+
+[node name="CoreBody" type="StaticBody2D" parent="WorldBounds" unique_id=1433062701]
+position = Vector2(1254, 670)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/CoreBody" unique_id=1129838354]
+position = Vector2(184, -56)
+shape = SubResource("CoreObstacle")
+
+[node name="CoreTerminalHazardBlocker" type="StaticBody2D" parent="WorldBounds" unique_id=669284334]
+position = Vector2(350, 445)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/CoreTerminalHazardBlocker" unique_id=1365808453]
+position = Vector2(198.5, 239)
+shape = SubResource("TerminalHazardBlockerShape")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldBounds" unique_id=1268516936]
+position = Vector2(0, -3)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="WorldBounds/StaticBody2D" unique_id=1499024324]
+build_mode = 1
+polygon = PackedVector2Array(396, 697, 199, 696, 118, 765, 122, 1105, 198, 1062, 308, 1143, 305, 1196, 362, 1228, 368, 1335, 589, 1345, 632, 1382, 60, 1366, 97, 111, 2436, 115, 2453, 1151, 2443, 1112, 2026, 1105, 2004, 1116, 1821, 1112, 1835, 943, 1936, 878, 2144, 875, 2151, 905, 2253, 898, 2227, 812, 2234, 289, 1934, 292, 1901, 309, 1731, 309, 1687, 279, 1692, 201, 1607, 220, 1524, 233, 1510, 202, 1341, 202, 1301, 229, 1231, 227, 1209, 205, 1134, 223, 1155, 262, 1108, 320, 971, 322, 925, 320, 925, 700, 690, 696, 697, 626, 921, 631, 910, 610, 905, 332, 858, 326, 850, 302, 799, 311, 815, 355, 817, 429, 755, 450, 308, 447, 279, 406, 309, 326, 239, 312, 176, 328, 198, 631, 398, 640)
+
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="WorldBounds/StaticBody2D" unique_id=164321225]
+build_mode = 1
+polygon = PackedVector2Array(287, 860, 292, 1014, 877, 1009, 874, 854)
+
+[node name="CollisionPolygon2D9" type="CollisionPolygon2D" parent="WorldBounds/StaticBody2D" unique_id=1668396104]
+scale = Vector2(1.0676287, 0.9992276)
+build_mode = 1
+polygon = PackedVector2Array(1001.2844, 1375.0623, 1110.873, 1300.0043, 1237.3215, 1303.0066, 1280.4077, 1334.0305, 1319.7472, 1292.9988, 1499.585, 1301.005, 1500.5217, 1364.0537, 1548.2911, 1319.0189, 2250.7825, 1333.0298, 2286.3755, 1377.0637)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1600408404]
+position = Vector2(2274.9998, 1265)
+scale = Vector2(1.8260412, 1.8260412)
+script = ExtResource("2_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=326156667]
+position = Vector2(0, -48)
+scale = Vector2(0.38, 0.38)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1662416233]
+position = Vector2(2.7381315, -52.57272)
+scale = Vector2(1.6573, 1.2706)
+shape = SubResource("PlayerCapsule")
+
+[node name="InteractionArea" type="Area2D" parent="Player" unique_id=461320210]
+position = Vector2(0, -15)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractionArea" unique_id=2099492073]
+position = Vector2(3.2377, -27.9012)
+scale = Vector2(0.6631, 0.7853)
+shape = SubResource("InteractRadius")
+
+[node name="DamageCooldown" type="Timer" parent="Player" unique_id=1736839089]
+wait_time = 1.25
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1104264842]
+position = Vector2(0, -25)
+limit_left = 0
+limit_top = 0
+limit_right = 2508
+limit_bottom = 1412
+position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1421691583]
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1511156303]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.0
+offset_right = -14.0
+grow_horizontal = 2
+grow_vertical = 2

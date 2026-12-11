@@ -1,0 +1,23 @@
+INTRO 03 - THREE-PANEL IMAGE SETUP
+
+Create and place these three separate PNG files in this folder:
+
+1. intro_03_engine.png
+   - The close-up image of the rocket engine / nozzle (the lower-right panel in your reference).
+   - Suggested aspect ratio: about 2.0:1. The game panel is 635 x 315 pixels.
+
+2. intro_03_damaged_hull.png
+   - The damaged ship hull with fire (the lower-left panel in your reference).
+   - Suggested aspect ratio: about 2.0:1. The game panel is 635 x 315 pixels.
+
+3. intro_03_full_ship.png
+   - The full ship wide shot (the top panel in your reference).
+   - Suggested aspect ratio: about 3.24:1. The game panel is 1280 x 395 pixels.
+
+Reveal order in Intro:
+- Start with a black screen and reveal the engine/nozzle panel first.
+- Reveal the damaged hull panel second.
+- Reveal the full ship panel last.
+- All three panels remain visible together before the dialogue appears.
+
+If the three files are not present yet, Intro automatically falls back to the original intro_03.png collage.

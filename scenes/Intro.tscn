@@ -1,0 +1,251 @@
+[gd_scene format=3 uid="uid://b1jrt0prq4h6v"]
+
+[ext_resource type="Texture2D" uid="uid://d2au2ok0mw1vk" path="res://assets/intro/intro_01.png" id="1_bg"]
+[ext_resource type="Script" uid="uid://dpcwslpu6fhhu" path="res://scripts/intro.gd" id="3_script"]
+[ext_resource type="Texture2D" uid="uid://73iutt2vf7jc" path="res://assets/ui/dialogue_large.png" id="3_ywiat"]
+[ext_resource type="Texture2D" uid="uid://bhpqyqur1wbpm" path="res://assets/ui/dialogue_dylan.png" id="4_ywiat"]
+
+[sub_resource type="StyleBoxFlat" id="NextButtonNormal"]
+bg_color = Color(0.015, 0.075, 0.13, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.78, 0.95, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="NextButtonHover"]
+bg_color = Color(0.04, 0.18, 0.26, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.95, 1, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="SkipButtonNormal"]
+bg_color = Color(0.015, 0.055, 0.1, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12, 0.62, 0.78, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Intro" type="Control" unique_id=943954393]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_script")
+metadata/_edit_vertical_guides_ = [-672.0, 662.0]
+
+[node name="Backdrop" type="TextureRect" parent="." unique_id=1465939000]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DialogueUI" type="Control" parent="." unique_id=1231980327]
+z_index = 10
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -291.0
+offset_right = 560.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="DialogueFrame" type="TextureRect" parent="DialogueUI" unique_id=469394958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -4.999998
+offset_right = -164.80432
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.181692, 1.1336017)
+mouse_filter = 2
+texture = ExtResource("3_ywiat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpeakerLabel" type="Label" parent="DialogueUI" unique_id=277321743]
+layout_mode = 1
+offset_left = 164.0
+offset_top = 28.0
+offset_right = 638.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.28, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "SHIP AI"
+vertical_alignment = 1
+
+[node name="DialogueLabel" type="Label" parent="DialogueUI" unique_id=1792458218]
+layout_mode = 1
+offset_left = 91.00001
+offset_top = 80.0
+offset_right = 954.0
+offset_bottom = 242.0
+theme_override_font_sizes/font_size = 18
+text = "Dialogue appears here."
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="DialogueUI" unique_id=932793207]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -185.0
+offset_top = -198.0
+offset_right = -78.0
+offset_bottom = -166.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.45, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("NextButtonNormal")
+theme_override_styles/pressed = SubResource("NextButtonHover")
+theme_override_styles/hover = SubResource("NextButtonHover")
+text = "NEXT  >"
+
+[node name="SkipButton" type="Button" parent="." unique_id=355221852]
+z_index = 150
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -185.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 67.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.55, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("SkipButtonNormal")
+theme_override_styles/hover = SubResource("NextButtonHover")
+text = "SKIP INTRO"
+
+[node name="BriefingDialogueUI" type="Control" parent="." unique_id=834110021]
+z_index = 30
+layout_mode = 1
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 588.0
+offset_right = 436.0
+offset_bottom = 699.0
+mouse_filter = 2
+
+[node name="BriefingFrame" type="TextureRect" parent="BriefingDialogueUI" unique_id=834110022]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 41.0
+offset_top = -158.0
+offset_right = 41.0
+offset_bottom = -158.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.7982028, 2.6453054)
+mouse_filter = 2
+texture = ExtResource("4_ywiat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BriefingSpeakerLabel" type="Label" parent="BriefingDialogueUI" unique_id=834110024]
+layout_mode = 1
+offset_left = 458.99997
+offset_top = -141.0
+offset_right = 756.0
+offset_bottom = -119.0
+scale = Vector2(1.876011, 1.8111379)
+theme_override_colors/font_color = Color(0.28, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "PROF. DYLAN"
+
+[node name="BriefingTextLabel" type="Label" parent="BriefingDialogueUI" unique_id=834110025]
+layout_mode = 1
+offset_left = 412.0
+offset_top = -82.0
+offset_right = 700.8294
+offset_bottom = 7.3615723
+scale = Vector2(1.876011, 1.8111379)
+theme_override_colors/font_color = Color(0.9, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 9
+text = "Mission briefing confirmed."
+autowrap_mode = 3
+
+[node name="BriefingNextButton" type="Button" parent="BriefingDialogueUI" unique_id=834110026]
+layout_mode = 1
+offset_left = 911.0
+offset_top = 39.0
+offset_right = 1001.0
+offset_bottom = 65.0
+scale = Vector2(2.075584, 2.0038095)
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.45, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 7
+text = "NEXT  >"
+flat = true
+
+[node name="StartMissionButton" type="Button" parent="." unique_id=836510103]
+modulate = Color(1, 1, 1, 0)
+z_index = 111
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -195.0
+offset_top = -127.0
+offset_right = 195.0
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 0
+tooltip_text = "START MISSION"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=118953815]
+visible = false
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

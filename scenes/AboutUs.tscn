@@ -1,0 +1,328 @@
+[gd_scene format=3 uid="uid://brrnfs87ibajr"]
+
+[ext_resource type="Script" uid="uid://vb7bvfjxb6a6" path="res://scripts/about_us.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://botoboisyan25" path="res://assets/backgrounds/menu_title_screen.png" id="2_hymkn"]
+[ext_resource type="Texture2D" uid="uid://but8chraymj6g" path="res://assets/ui/about_developer_azam.png" id="3_azam"]
+[ext_resource type="Texture2D" uid="uid://42b0xkshn04d" path="res://assets/ui/about_developer_ade.png" id="4_ade"]
+
+[node name="AboutUs" type="Control" unique_id=1678765922]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=206267009]
+modulate = Color(0.43513155, 0.56670094, 0.60309243, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -246.0
+offset_right = 448.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_hymkn")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DeveloperCardAzam" type="PanelContainer" parent="." unique_id=2025386195]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 127.0
+offset_right = 620.0
+offset_bottom = 302.0
+mouse_filter = 2
+
+[node name="DeveloperCardAde" type="PanelContainer" parent="." unique_id=516227017]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 127.0
+offset_right = 1232.0
+offset_bottom = 302.0
+mouse_filter = 2
+
+[node name="AzamPhotoFrame" type="PanelContainer" parent="." unique_id=446313319]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 140.0
+offset_right = 178.0
+offset_bottom = 289.0
+mouse_filter = 2
+
+[node name="AzamPhoto" type="TextureRect" parent="." unique_id=63516024]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 148.0
+offset_right = 170.0
+offset_bottom = 281.0
+mouse_filter = 2
+texture = ExtResource("3_azam")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AdePhotoFrame" type="PanelContainer" parent="." unique_id=430275508]
+layout_mode = 0
+offset_left = 1102.0
+offset_top = 140.0
+offset_right = 1210.0
+offset_bottom = 289.0
+mouse_filter = 2
+
+[node name="AdePhoto" type="TextureRect" parent="." unique_id=1431246913]
+layout_mode = 0
+offset_left = 1110.0
+offset_top = 148.0
+offset_right = 1202.0
+offset_bottom = 281.0
+mouse_filter = 2
+texture = ExtResource("4_ade")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="." unique_id=46384715]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 20.0
+offset_right = 990.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 38
+text = "MEET THE MAKER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeveloperHeading" type="Label" parent="." unique_id=1772843293]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 78.0
+offset_right = 890.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "DEVELOPER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AzamName" type="Label" parent="." unique_id=1609282763]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 160.0
+offset_right = 590.0
+offset_bottom = 193.0
+theme_override_colors/font_color = Color(0.19, 0.36, 0.66, 1)
+theme_override_font_sizes/font_size = 20
+text = "Azam Nur Muhammad"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AzamNIM" type="Label" parent="." unique_id=973078762]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 197.0
+offset_right = 590.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(0.19, 0.36, 0.66, 1)
+theme_override_font_sizes/font_size = 17
+text = "240533606483"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AzamProgram" type="Label" parent="." unique_id=868409051]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 226.0
+offset_right = 590.0
+offset_bottom = 260.0
+theme_override_colors/font_color = Color(0.19, 0.36, 0.66, 1)
+theme_override_font_sizes/font_size = 14
+text = "S1 Pendidikan Teknik Informatika"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AdeName" type="Label" parent="." unique_id=1370790993]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 160.0
+offset_right = 1085.0
+offset_bottom = 193.0
+theme_override_colors/font_color = Color(0.19, 0.36, 0.66, 1)
+theme_override_font_sizes/font_size = 20
+text = "Ade Nini Septya"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AdeNIM" type="Label" parent="." unique_id=1260539747]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 197.0
+offset_right = 1085.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(0.19, 0.36, 0.66, 1)
+theme_override_font_sizes/font_size = 17
+text = "240533604956"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AdeProgram" type="Label" parent="." unique_id=2046622363]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 226.0
+offset_right = 1085.0
+offset_bottom = 260.0
+theme_override_colors/font_color = Color(0.19, 0.36, 0.66, 1)
+theme_override_font_sizes/font_size = 14
+text = "S1 Pendidikan Teknik Informatika"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PracticumHeading" type="Label" parent="." unique_id=538969071]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 322.0
+offset_right = 980.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 23
+text = "PRACTICUM ASSISTANT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AssistantCard" type="PanelContainer" parent="." unique_id=470252612]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 366.0
+offset_right = 1228.0
+offset_bottom = 470.0
+mouse_filter = 2
+
+[node name="AssistantOneName" type="Label" parent="." unique_id=1179415547]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 378.0
+offset_right = 620.0
+offset_bottom = 413.0
+theme_override_colors/font_color = Color(0.16, 0.35, 0.65, 1)
+theme_override_font_sizes/font_size = 17
+text = "Khalilullah Nuraini"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AssistantOneNIM" type="Label" parent="." unique_id=2053523721]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 414.0
+offset_right = 620.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.16, 0.35, 0.65, 1)
+theme_override_font_sizes/font_size = 16
+text = "240533606974"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AssistantTwoName" type="Label" parent="." unique_id=362704675]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 378.0
+offset_right = 1195.0
+offset_bottom = 413.0
+theme_override_colors/font_color = Color(0.16, 0.35, 0.65, 1)
+theme_override_font_sizes/font_size = 17
+text = "Muhammad Naufal Dewan"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AssistantTwoNIM" type="Label" parent="." unique_id=728380442]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 414.0
+offset_right = 1195.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.16, 0.35, 0.65, 1)
+theme_override_font_sizes/font_size = 16
+text = "240533560897"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstructorHeading" type="Label" parent="." unique_id=1440592888]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 480.0
+offset_right = 980.0
+offset_bottom = 514.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "COURSE INSTRUCTOR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstructorCard" type="PanelContainer" parent="." unique_id=530592849]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 517.0
+offset_right = 1045.0
+offset_bottom = 585.0
+mouse_filter = 2
+
+[node name="InstructorName" type="Label" parent="." unique_id=1786296301]
+layout_mode = 0
+offset_left = 255.0
+offset_top = 522.0
+offset_right = 1025.0
+offset_bottom = 552.0
+theme_override_colors/font_color = Color(0.16, 0.35, 0.65, 1)
+theme_override_font_sizes/font_size = 16
+text = "Harits Ar Rosyid, S.T., M.T., Ph.D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstructorNIP" type="Label" parent="." unique_id=1402526596]
+layout_mode = 0
+offset_left = 255.0
+offset_top = 552.0
+offset_right = 1025.0
+offset_bottom = 580.0
+theme_override_colors/font_color = Color(0.16, 0.35, 0.65, 1)
+theme_override_font_sizes/font_size = 15
+text = "NIP. 198108112009121003"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstitutionHeading" type="Label" parent="." unique_id=980155061]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 590.0
+offset_right = 930.0
+offset_bottom = 622.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "INSTITUTION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstitutionName" type="Label" parent="." unique_id=608901007]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 627.0
+offset_right = 930.0
+offset_bottom = 661.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Universitas Negeri Malang"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="." unique_id=887021500]
+layout_mode = 0
+offset_left = 1200.0
+offset_top = 18.0
+offset_right = 1254.0
+offset_bottom = 70.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 30
+text = "×"

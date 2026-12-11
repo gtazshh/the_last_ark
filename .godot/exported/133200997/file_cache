@@ -1,0 +1,9 @@
+res://assets/characters/ProfDylanFrames.tres::cc35a7aa3827d1f212d0ed45ebabe8bc::1796097793::res://.godot/exported/133200997/export-b7ce5247f99eb4957a7eea609cb09f9d-ProfDylanFrames.res
+res://scenes/AboutUs.tscn::97dc0152e3c3bd789b29d0d7411b36fe::1796097734::res://.godot/exported/133200997/export-11df17b3058d5a47b504bb89c3fbbec6-AboutUs.scn
+res://scenes/Ending.tscn::882e26c3741d42e255ae4d611929c1be::1796097793::res://.godot/exported/133200997/export-8c61e8acbbc61acb20c7dd1a1c1b4313-Ending.scn
+res://scenes/Intro.tscn::910f830ac8d4e4a44f51736aff79f211::1796014866::res://.godot/exported/133200997/export-8adba174c07d12117e8b3f1f3da58167-Intro.scn
+res://scenes/ItemPickup.tscn::62006c44fac4b3b203d90d09f9bc0611::1796014866::res://.godot/exported/133200997/export-cd62e9e40588ee4d800ce3dc94e42d0d-ItemPickup.scn
+res://scenes/MainMenu.tscn::d9ea603bf755c2e3c046ebd9cc7acc20::1796040792::res://.godot/exported/133200997/export-23c8b2a48d59a0cd018bd8ad5ce7794c-MainMenu.scn
+res://scenes/Stage1.tscn::a7af6d4020ae9a73abcbb971f0d1164e::1796042098::res://.godot/exported/133200997/export-26e7811f84440dac5fe775ed5ff26e07-Stage1.scn
+res://scenes/Stage2.tscn::6dda1753901aa232702fee4860118f70::1796070878::res://.godot/exported/133200997/export-6ddcb7ee2d1b270f254a25b907228067-Stage2.scn
+res://scenes/Stage3.tscn::370349cd9b3e02e343967b5d78f37a20::1796071080::res://.godot/exported/133200997/export-77865ee135668dc1b1c3f5d0a903141f-Stage3.scn

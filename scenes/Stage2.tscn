@@ -1,0 +1,449 @@
+[gd_scene format=3 uid="uid://dtam1yey5xo3g"]
+
+[ext_resource type="Texture2D" uid="uid://cs5h53sagx026" path="res://assets/backgrounds/stage2_generator_room.png" id="2_320hm"]
+[ext_resource type="Script" uid="uid://b2eokidmcdlxn" path="res://scripts/dr_dylan.gd" id="2_player_script"]
+[ext_resource type="SpriteFrames" uid="uid://bvhctk2c4yi4" path="res://assets/characters/ProfDylanFrames.tres" id="3_frames"]
+[ext_resource type="Script" uid="uid://b7oqrmbyg753r" path="res://scripts/interactable.gd" id="4_interactable"]
+[ext_resource type="Script" uid="uid://dou7l0bkhrrki" path="res://scripts/electric_hazard.gd" id="5_hazard"]
+[ext_resource type="Texture2D" uid="uid://bp8lg3wnyygue" path="res://assets/items/fuse_installed.png" id="6_320hm"]
+[ext_resource type="Script" uid="uid://xog21753nt83" path="res://scripts/stage2.gd" id="6_stage_script"]
+[ext_resource type="Texture2D" uid="uid://dsytxsvfbixdh" path="res://assets/items/fuse_unscanned.png" id="7_fuse_unknown"]
+[ext_resource type="Texture2D" uid="uid://colyympmtc23j" path="res://assets/items/supply_terminal.png" id="9_supply"]
+
+[sub_resource type="RectangleShape2D" id="ElectricArcHazardShape"]
+size = Vector2(100, 211)
+
+[sub_resource type="CircleShape2D" id="ToolInteractionShape"]
+radius = 93.75759
+
+[sub_resource type="CircleShape2D" id="FuseCandidateShape"]
+radius = 42.0
+
+[sub_resource type="CircleShape2D" id="GeneratorInteractionShape"]
+radius = 170.0
+
+[sub_resource type="CircleShape2D" id="FuseSocketShape"]
+radius = 58.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_320hm"]
+size = Vector2(343.54364, 147.35349)
+
+[sub_resource type="RectangleShape2D" id="OuterHorizontal"]
+size = Vector2(2508, 44)
+
+[sub_resource type="RectangleShape2D" id="OuterVertical"]
+size = Vector2(44, 1412)
+
+[sub_resource type="RectangleShape2D" id="RoomDivider"]
+size = Vector2(300, 80)
+
+[sub_resource type="RectangleShape2D" id="DoorWallSegment"]
+size = Vector2(42, 310)
+
+[sub_resource type="RectangleShape2D" id="DoorWallSegmentShort"]
+size = Vector2(42, 330)
+
+[sub_resource type="RectangleShape2D" id="ElectricHazardBlockerShape"]
+size = Vector2(48, 211)
+
+[sub_resource type="CircleShape2D" id="GeneratorBodyShape"]
+radius = 205.0
+
+[sub_resource type="CircleShape2D" id="PlayerCapsule"]
+radius = 7.326233
+
+[sub_resource type="CircleShape2D" id="InteractRadius"]
+radius = 52.0
+
+[node name="Stage2" type="Node2D" unique_id=670766404]
+y_sort_enabled = true
+script = ExtResource("6_stage_script")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1785720977]
+z_index = -10
+scale = Vector2(0.6514161, 0.6514161)
+texture = ExtResource("2_320hm")
+centered = false
+
+[node name="WorldObjects" type="Node2D" parent="." unique_id=753872958]
+y_sort_enabled = true
+
+[node name="ElectricHazard" type="Area2D" parent="WorldObjects" unique_id=1982075300]
+position = Vector2(1019, 926)
+collision_layer = 4
+script = ExtResource("5_hazard")
+hazard_size = Vector2(100, 211)
+pulse_speed = 7.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/ElectricHazard" unique_id=1856405310]
+position = Vector2(-2, 109)
+shape = SubResource("ElectricArcHazardShape")
+
+[node name="InsulationGlovesPoint" type="Area2D" parent="WorldObjects" unique_id=693908439]
+position = Vector2(1225, 1130)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 7
+prompt_text = "Use Insulation Gloves to shut off this live electric barrier and open the Control Room route"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/InsulationGlovesPoint" unique_id=1733375011]
+position = Vector2(-163, -112)
+shape = SubResource("ToolInteractionShape")
+
+[node name="FuseCompatibleStorage" type="Area2D" parent="WorldObjects" unique_id=1878557742]
+position = Vector2(218, 389)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 8
+prompt_text = "Scan Fuse Candidate A  •  Costs 20 Energy"
+data_id = "fuse_a"
+data_value = "compatible"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/FuseCompatibleStorage" unique_id=916440801]
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("7_fuse_unknown")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseCompatibleStorage" unique_id=911500737]
+shape = SubResource("FuseCandidateShape")
+
+[node name="FuseIncompatibleStorage" type="Area2D" parent="WorldObjects" unique_id=496698147]
+position = Vector2(280, 589)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 8
+prompt_text = "Scan Fuse Candidate B  •  Costs 20 Energy"
+data_id = "fuse_b"
+data_value = "incompatible"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/FuseIncompatibleStorage" unique_id=943623167]
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("7_fuse_unknown")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseIncompatibleStorage" unique_id=1535913174]
+shape = SubResource("FuseCandidateShape")
+
+[node name="FuseCompatibleControl" type="Area2D" parent="WorldObjects" unique_id=1233491196]
+position = Vector2(442, 1141)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 8
+prompt_text = "Scan Fuse Candidate C  •  Costs 20 Energy"
+data_id = "fuse_c"
+data_value = "compatible"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/FuseCompatibleControl" unique_id=255434400]
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("7_fuse_unknown")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseCompatibleControl" unique_id=1138295743]
+shape = SubResource("FuseCandidateShape")
+
+[node name="FuseIncompatibleControl" type="Area2D" parent="WorldObjects" unique_id=1732025551]
+position = Vector2(781, 1119)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 8
+prompt_text = "Scan Fuse Candidate D  •  Costs 20 Energy"
+data_id = "fuse_d"
+data_value = "incompatible"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/FuseIncompatibleControl" unique_id=658333083]
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("7_fuse_unknown")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseIncompatibleControl" unique_id=1241595384]
+shape = SubResource("FuseCandidateShape")
+
+[node name="FuseCompatibleService" type="Area2D" parent="WorldObjects" unique_id=289201462]
+position = Vector2(2177, 1167)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 8
+prompt_text = "Scan Fuse Candidate E  •  Costs 20 Energy"
+data_id = "fuse_e"
+data_value = "compatible"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/FuseCompatibleService" unique_id=275147557]
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("7_fuse_unknown")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseCompatibleService" unique_id=236473261]
+shape = SubResource("FuseCandidateShape")
+
+[node name="FuseCompatibleEast" type="Area2D" parent="WorldObjects" unique_id=1345450941]
+position = Vector2(1507, 292)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 8
+prompt_text = "Scan Fuse Candidate F  •  Costs 20 Energy"
+data_id = "fuse_f"
+data_value = "compatible"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/FuseCompatibleEast" unique_id=719268335]
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("7_fuse_unknown")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseCompatibleEast" unique_id=839866313]
+shape = SubResource("FuseCandidateShape")
+
+[node name="Generator" type="Area2D" parent="WorldObjects" unique_id=144896696]
+position = Vector2(1642, 835)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 9
+prompt_text = "Inspect generator status and the four Fuse sockets"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Generator" unique_id=1402498111]
+position = Vector2(102, -36)
+shape = SubResource("GeneratorInteractionShape")
+
+[node name="FuseSocket1" type="Area2D" parent="WorldObjects" unique_id=1476433500]
+position = Vector2(1644, 991)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 10
+prompt_text = "Install one Compatible Fuse into socket 1"
+data_id = "socket_1"
+
+[node name="InstalledFuse" type="Sprite2D" parent="WorldObjects/FuseSocket1" unique_id=125634581]
+visible = false
+position = Vector2(-6.000001, -11.000001)
+scale = Vector2(0.017316079, 0.014749199)
+texture = ExtResource("6_320hm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseSocket1" unique_id=2136793750]
+shape = SubResource("FuseSocketShape")
+
+[node name="FuseSocket2" type="Area2D" parent="WorldObjects" unique_id=1612066988]
+position = Vector2(1724, 991)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 10
+prompt_text = "Install one Compatible Fuse into socket 2"
+data_id = "socket_2"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseSocket2" unique_id=1961258517]
+shape = SubResource("FuseSocketShape")
+
+[node name="InstalledFuse" type="Sprite2D" parent="WorldObjects/FuseSocket2" unique_id=1584314283]
+visible = false
+position = Vector2(-6.000001, -11.000001)
+scale = Vector2(0.017316079, 0.014749199)
+texture = ExtResource("6_320hm")
+
+[node name="FuseSocket3" type="Area2D" parent="WorldObjects" unique_id=749532833]
+position = Vector2(1804, 991)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 10
+prompt_text = "Install one Compatible Fuse into socket 3"
+data_id = "socket_3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseSocket3" unique_id=206152291]
+shape = SubResource("FuseSocketShape")
+
+[node name="InstalledFuse" type="Sprite2D" parent="WorldObjects/FuseSocket3" unique_id=1966184808]
+visible = false
+position = Vector2(-6.000001, -11.000001)
+scale = Vector2(0.017316079, 0.014749199)
+texture = ExtResource("6_320hm")
+
+[node name="FuseSocket4" type="Area2D" parent="WorldObjects" unique_id=214699562]
+position = Vector2(1884, 991)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 10
+prompt_text = "Install one Compatible Fuse into socket 4"
+data_id = "socket_4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FuseSocket4" unique_id=945101814]
+shape = SubResource("FuseSocketShape")
+
+[node name="InstalledFuse" type="Sprite2D" parent="WorldObjects/FuseSocket4" unique_id=1754681602]
+visible = false
+position = Vector2(-6.000001, -11.000001)
+scale = Vector2(0.017316079, 0.014749199)
+texture = ExtResource("6_320hm")
+
+[node name="SupplyTerminal" type="Area2D" parent="WorldObjects" unique_id=287368623]
+position = Vector2(780, 294)
+scale = Vector2(1.2740593, 1.2740593)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 11
+prompt_text = "Open Supply Terminal • craft tools and exchange salvage"
+
+[node name="TerminalVisual" type="Sprite2D" parent="WorldObjects/SupplyTerminal" unique_id=53818589]
+position = Vector2(24.331678, -45.523785)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("9_supply")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/SupplyTerminal" unique_id=1334398061]
+shape = SubResource("ToolInteractionShape")
+
+[node name="DiagnosticsTerminal" type="Area2D" parent="WorldObjects" unique_id=1070908895]
+position = Vector2(2060, 190)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+prompt_text = "Inspect the Generator Room diagnostics"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/DiagnosticsTerminal" unique_id=442927416]
+position = Vector2(-1561.5, 722)
+scale = Vector2(1.0042393, 1.0315328)
+shape = SubResource("RectangleShape2D_320hm")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldObjects" unique_id=1079119710]
+visible = false
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="WorldObjects/StaticBody2D" unique_id=1503473574]
+build_mode = 1
+polygon = PackedVector2Array(552, 1129, 569, 1143, 561, 1240, 397, 1238, 371, 1246, 295, 1236, 298, 1131)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="WorldObjects/StaticBody2D" unique_id=2052206474]
+build_mode = 1
+polygon = PackedVector2Array(857, 1107, 756, 1109, 761, 1296, 672, 1296, 657, 1317, 311, 1315, 269, 1290, 194, 1294, 202, 1103, 202, 1103, 131, 1103, 124, 1003, 158, 999, 195, 1027, 231, 1018, 242, 972, 317, 983, 354, 973, 444, 976, 472, 977, 468, 1011, 530, 1016, 549, 978, 611, 982, 655, 986, 672, 969, 746, 967, 752, 952, 841, 952, 904, 941, 1017, 952, 1022, 549, 975, 513, 882, 520, 847, 559, 842, 599, 799, 567, 668, 575, 649, 646, 302, 643, 299, 465, 224, 455, 233, 366, 231, 333, 237, 300, 688, 301, 687, 326, 848, 333, 849, 378, 1030, 381, 1041, 348, 1115, 354, 1121, 291, 1219, 297, 1221, 309, 1343, 307, 1368, 287, 1533, 292, 1558, 270, 2017, 275, 2049, 285, 2131, 287, 2134, 328, 2184, 348, 2336, 348, 2364, 326, 2422, 333, 2376, 355, 2379, 486, 2538, 480, 2541, 1016, 2700, 646, 2670, 59, -72, 26, -69, 1450, 870, 1455, 1021, 1146, 998, 1096)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="WorldObjects/StaticBody2D" unique_id=1394124820]
+build_mode = 1
+polygon = PackedVector2Array(971, 1106, 1047, 1113, 1048, 1100, 1109, 1061, 1212, 1136, 1236, 1148, 1355, 1152, 1357, 1216, 1384, 1213, 1385, 1242, 1593, 1246, 1591, 1370, 1972, 1365, 1982, 1241, 2145, 1237, 2157, 1149, 2307, 1147, 2304, 1124, 2403, 1062, 2459, 1100, 2480, 1090, 2485, 1479, 943, 1494)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="WorldObjects/StaticBody2D" unique_id=1247910102]
+build_mode = 1
+polygon = PackedVector2Array(1969, 1008, 1556, 1013, 1453, 964, 1398, 901, 1414, 849, 1395, 797, 1395, 550, 1487, 479, 1674, 445, 1735, 438, 1848, 441, 1982, 509, 2058, 493, 2129, 578, 2104, 606, 2128, 629, 2127, 826, 2094, 849, 2107, 902, 2106, 918, 2040, 982, 2006, 978)
+
+[node name="WorldBounds" type="Node2D" parent="." unique_id=724763492]
+
+[node name="TopBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=724588097]
+position = Vector2(1254, 22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/TopBoundary" unique_id=1941460358]
+shape = SubResource("OuterHorizontal")
+
+[node name="BottomBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1849524922]
+position = Vector2(1254, 1389)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/BottomBoundary" unique_id=379043919]
+shape = SubResource("OuterHorizontal")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1729818686]
+position = Vector2(22, 705)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/LeftBoundary" unique_id=568089525]
+shape = SubResource("OuterVertical")
+
+[node name="RightBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1400498732]
+position = Vector2(2486, 705)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/RightBoundary" unique_id=1410172735]
+position = Vector2(42, -11)
+shape = SubResource("OuterVertical")
+
+[node name="StorageControlDivider" type="StaticBody2D" parent="WorldBounds" unique_id=775088407]
+position = Vector2(150, 675)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/StorageControlDivider" unique_id=1099637727]
+shape = SubResource("RoomDivider")
+
+[node name="WestRoomWallUpper" type="StaticBody2D" parent="WorldBounds" unique_id=1093543519]
+position = Vector2(840, 150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/WestRoomWallUpper" unique_id=1284672247]
+scale = Vector2(1, 0.72)
+shape = SubResource("DoorWallSegment")
+
+[node name="WestRoomWallMiddle" type="StaticBody2D" parent="WorldBounds" unique_id=1637498389]
+position = Vector2(840, 685)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/WestRoomWallMiddle" unique_id=2118340835]
+shape = SubResource("DoorWallSegmentShort")
+
+[node name="WestRoomWallLower" type="StaticBody2D" parent="WorldBounds" unique_id=1914537709]
+position = Vector2(840, 1235)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/WestRoomWallLower" unique_id=1062326596]
+position = Vector2(142, 78)
+shape = SubResource("DoorWallSegment")
+
+[node name="StorageControlDividerRight" type="StaticBody2D" parent="WorldBounds" unique_id=630280596]
+position = Vector2(690, 675)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/StorageControlDividerRight" unique_id=1512744472]
+shape = SubResource("RoomDivider")
+
+[node name="ElectricHazardBlocker" type="StaticBody2D" parent="WorldBounds" unique_id=614085274]
+position = Vector2(997, 960)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/ElectricHazardBlocker" unique_id=6494678]
+position = Vector2(12, 72)
+shape = SubResource("ElectricHazardBlockerShape")
+
+[node name="GeneratorObstacle" type="StaticBody2D" parent="WorldBounds" unique_id=1585454567]
+position = Vector2(1616, 676)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/GeneratorObstacle" unique_id=1887019477]
+shape = SubResource("GeneratorBodyShape")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1724436615]
+position = Vector2(1762, 1383)
+scale = Vector2(1.6381946, 1.6381946)
+script = ExtResource("2_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1781679052]
+position = Vector2(0, -48)
+scale = Vector2(0.38, 0.38)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=327447476]
+position = Vector2(1.6188, -52.6147)
+scale = Vector2(1.6573, 1.2706)
+shape = SubResource("PlayerCapsule")
+
+[node name="InteractionArea" type="Area2D" parent="Player" unique_id=1227461785]
+position = Vector2(0, -15)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractionArea" unique_id=367856205]
+position = Vector2(3.2377, -27.9012)
+scale = Vector2(0.6631, 0.7853)
+shape = SubResource("InteractRadius")
+
+[node name="DamageCooldown" type="Timer" parent="Player" unique_id=1040532495]
+wait_time = 1.25
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2081935410]
+position = Vector2(0, -25)
+limit_left = 0
+limit_top = 0
+limit_right = 2508
+limit_bottom = 1412
+position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=896751571]
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1237258237]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(226, 410)

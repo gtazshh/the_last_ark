@@ -1,0 +1,174 @@
+THE LAST ARK — FINAL DIALOGUE & INTERACTION SCRIPT
+
+This document describes the implemented story/gameplay flow in the full project package.
+
+============================================================
+INTRO / STORY
+============================================================
+
+SHIP LOG:
+"Year 2189. Earth's surface has become increasingly hostile, and the last evacuation fleet has already left the planet behind. The Last Ark carries the remaining survivors toward a distant colony world. For months, the journey has been stable. Tonight, that silence is broken."
+
+SHIP AI — Emergency Alert:
+"A violent impact has damaged the port-side service hull. Auxiliary power is fluctuating, navigation has stopped responding, and several automatic repair systems are offline. Life-support reserves remain stable, but the ship can no longer protect itself without manual intervention."
+
+SHIP AI — Diagnostic Report:
+"Three critical networks have failed — Security Access, Generator Control, and Core Command. Corrupted access protocols are preventing the ship AI from repairing these systems remotely. The reactor is still running, but its output is unstable and its temperature continues to rise."
+
+PROF. DYLAN:
+"Professor Dylan speaking. I designed the Ark's repair network. I will guide you through the manual repairs."
+
+PROF. DYLAN — Stage 1 instructions:
+"Find the Maintenance Note on the lower-left storage crates. Enter code 0427 at the lower-right service hatch, collect the Access Card from the central workstation, and unlock the upper security door. Gather at least two Copper Wire and two Alloy Parts, plus any Static Patches and Energy Cells you find. The Insulation Gloves and Diagnostic Scanner will be crafted later at the Supply Terminal in the Stage 2 Storage Room. Avoid live electrical panels; you have only three Lives."
+
+============================================================
+STAGE 1 — ACCESS RECOVERY
+============================================================
+
+SHIP TERMINAL — Archive:
+"ARCHIVE PARTIALLY RESTORED. The maintenance note is on the lower-left storage crates. Its four-digit override opens the service hatch in the lower-right section. The Access Card is on the central workstation."
+
+SECURITY PANEL — Before note is found:
+"ACCESS LOCKED. This lower-right service hatch requires a four-digit maintenance override. Find and read the note on the lower-left storage crates first."
+
+PROF. DYLAN — Maintenance Note found:
+"I found the maintenance note among the lower-left storage crates. The handwritten override is 0427. I should enter those digits at the lower-right service hatch."
+
+SECURITY PANEL — Correct code:
+"CODE ACCEPTED. The lower-right service hatch is unlocked. The hatch visual changes to the open-door state. The Access Card is now available on the central workstation. Collect it, then prepare to unlock the upper security door."
+
+SECURITY PANEL — Incorrect code:
+"INCORRECT CODE. The keypad rejects the entry and releases a short electrical surge. One Life is lost. Recheck the maintenance note before trying again."
+
+PROF. DYLAN — Access Card found:
+"Access Card secured. I should collect the remaining useful materials and keep an Energy Cell for the next mission. The Insulation Gloves and Diagnostic Scanner can be made at the Supply Terminal in the Storage Room of the Generator Complex."
+
+SHIP AI — Exit door, no Access Card:
+"ACCESS CARD REQUIRED. Collect the Access Card from the central workstation first."
+
+SHIP AI — Exit door, code hatch not unlocked:
+"The lower-right service hatch is still locked. Complete the maintenance override before leaving the Control Deck."
+
+SHIP AI — Exit door, insufficient materials:
+"Before leaving, collect at least 2 Copper Wire and 2 Alloy Parts. You will use them with supplies in the Storage Room to craft the Insulation Gloves and Diagnostic Scanner."
+
+STAGE 1 COMPLETION REQUIREMENTS:
+- Find Maintenance Note on the lower-left storage crates (code 0427).
+- Enter the code at the lower-right service hatch; the background changes to the open-door placeholder.
+- Collect Access Card from the central workstation.
+- Collect at least 2 Copper Wire and 2 Alloy Parts before leaving.
+- Use Access Card on the upper security door.
+
+STAGE 1 PICKUPS:
+- 4 Copper Wire
+- 4 Alloy Parts
+- 2 Static Patch
+- 1 Energy Cell
+
+There is no crafting terminal in Stage 1. All mandatory equipment is made in Stage 2.
+
+============================================================
+STAGE 2 — GENERATOR REPAIR
+============================================================
+
+SHIP AI — Arrival briefing:
+"Welcome to the Generator Complex. The main Generator Room is to the east; the Storage Room and Control Room are in the west wing. Your spawn point is on the east side of the generator. Follow the safe upper passage into the Storage Room first. Craft the required tools at its Supply Terminal, then use the Insulation Gloves to disconnect the lower electric hazard and explore all three areas. Scan all six Fuse candidates (20 Energy per scan): four are Compatible and two are Incompatible. Install all four Compatible Fuses into the four generator sockets."
+
+SUPPLY TERMINAL — Storage Room:
+"CRAFT the two required mission tools here using salvage from Stage 1 and this complex. You can also exchange spare materials for emergency supplies."
+
+INSULATION GLOVES RECIPE:
+2 Copper Wire + 1 Alloy Part.
+
+CIRCUIT DIAGNOSTIC SCANNER RECIPE:
+1 Copper Wire + 2 Alloy Parts.
+
+SUPPLY EXCHANGE:
+- 2 Copper Wire + 2 Alloy Parts → 1 Energy Cell.
+- 1 Static Patch → 1 Medkit.
+
+INSULATION GLOVES — Missing tool:
+"TOOL REQUIRED. Reach the Storage Room through the safe upper passage and craft the Insulation Gloves at its Supply Terminal before attempting to disconnect the electric hazard."
+
+INSULATION GLOVES — Successful use:
+"ELECTRIC HAZARD ISOLATED. The electric hazard is disconnected. You can now move between the main Generator Room and the Storage / Control wing. Search the west service strip for another Fuse candidate."
+
+DIAGNOSTIC SCANNER — Missing tool:
+"TOOL REQUIRED. The Circuit Diagnostic Scanner is required to inspect Fuse ratings. Craft it at the Supply Terminal in the Storage Room."
+
+DIAGNOSTIC SCANNER — Compatible Fuse:
+"DIAGNOSTIC RESULT: COMPATIBLE. This Fuse matches the generator specification (48V / 20A). It has been added to the repair inventory."
+
+DIAGNOSTIC SCANNER — Incompatible Fuse:
+"DIAGNOSTIC RESULT: INCOMPATIBLE. This Fuse rating does not match the generator specification. It cannot be installed. Continue checking the remaining candidates."
+
+DIAGNOSTIC SCANNER — Energy too low:
+"SCANNER BATTERY LOW. Each scan consumes 20 Energy. Open Inventory with I and use an Energy Cell, or visit the Supply Terminal in the Storage Room to exchange spare salvage for another one."
+
+GENERATOR — Not all Fuse candidates scanned:
+"DIAGNOSTIC INCOMPLETE. Scan all six Fuse candidates first. Identify the four Compatible units, then install them into the four sockets on the front panel."
+
+GENERATOR — Compatible Fuses available:
+"Compatible Fuse inventory is ready. Approach each empty generator socket and press E to install one Fuse."
+
+GENERATOR — Successful repair:
+"GENERATOR ONLINE. All four Compatible Fuses are installed and the power system has been restored. The Core Control mission is now available."
+
+STAGE 2 FUSE DISTRIBUTION:
+- Fuse A — Storage Room — Compatible.
+- Fuse B — Storage Room — Incompatible.
+- Fuse C — Control Room — Compatible.
+- Fuse D — Control Room — Incompatible.
+- Fuse E — Main Generator Room service-side area behind the electric hazard — Compatible.
+- Fuse F — Main Generator Room east side — Compatible.
+
+All six candidates must be scanned. Four Compatible Fuses must be picked up and installed in the four generator sockets. The two Incompatible Fuses cannot be installed.
+
+STAGE 2 PICKUPS:
+- 2 Copper Wire
+- 2 Alloy Parts
+- 1 Static Patch
+- 2 Energy Cell
+
+============================================================
+STAGE 3 — CORE CONTROL
+============================================================
+
+SHIP AI — Arrival briefing:
+"The core reactor has entered an unstable state. Reach the Core Diagnostic Terminal and use the Circuit Diagnostic Scanner. The system requires four controls in the correct sequence: Auxiliary Power, Cooling System, Main Generator, then Core Connection. A wrong lever will trigger an overload and reset the sequence. Restore the core to complete the Ark's repair."
+
+CORE DIAGNOSTIC TERMINAL — Scanner required:
+"The Circuit Diagnostic Scanner from the Stage 2 Supply Terminal is required to read the Core Control sequence."
+
+CORE DIAGNOSTIC TERMINAL — Successful scan:
+"The startup log reveals four dependencies: Auxiliary Power must start first. Cooling must stabilize before the Main Generator is engaged. Core Connection must always be last. Follow this sequence: AUXILIARY POWER → COOLING SYSTEM → MAIN GENERATOR → CORE CONNECTION."
+
+LEVER — Correct order:
+"SYSTEM ACTIVATED. The selected system is online. Proceed to the next system shown by the diagnostic report."
+
+LEVER — Incorrect order:
+"SYSTEM OVERLOAD. Incorrect activation order. The reactor rejected the sequence and reset all four levers. One Life has been lost. Use the diagnostic clues and start again from Auxiliary Power."
+
+CORE CONNECTION — Before four levers are active:
+"CORE CONNECTION LOCKED. The four control levers must be activated in the correct order before the Core Connection can be engaged."
+
+CORE CONNECTION — All four levers active:
+"All four systems are stabilized. The Core Connection is ready. Activate it to complete the Ark restoration."
+
+STAGE 3 SEQUENCE:
+1. Auxiliary Power.
+2. Cooling System.
+3. Main Generator.
+4. Core Connection.
+
+STAGE 3 PICKUPS:
+- 2 Copper Wire
+- 1 Alloy Parts
+- 1 Static Patch
+- 1 Energy Cell
+
+============================================================
+FINAL ENDING
+============================================================
+
+"The Auxiliary Power, Cooling System, Main Generator and Core Connection are online. The Ark's systems stabilize and the evacuation route is restored. Prof. Dylan confirms the ship is ready to resume its journey. The survivors have a future."

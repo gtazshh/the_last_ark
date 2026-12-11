@@ -1,0 +1,817 @@
+[gd_scene format=3 uid="uid://xqdj3s8yodum"]
+
+[ext_resource type="Texture2D" uid="uid://bmnny34vqkua3" path="res://assets/backgrounds/stage1_control_deck.png" id="1_bg"]
+[ext_resource type="Script" uid="uid://c2mtdtw0500lc" path="res://scenes/bg_warna.gd" id="2_4jflm"]
+[ext_resource type="SpriteFrames" uid="uid://bvhctk2c4yi4" path="res://assets/characters/ProfDylanFrames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://b2eokidmcdlxn" path="res://scripts/dr_dylan.gd" id="3_player_script"]
+[ext_resource type="Script" uid="uid://b7oqrmbyg753r" path="res://scripts/interactable.gd" id="4_interactable"]
+[ext_resource type="Script" uid="uid://dou7l0bkhrrki" path="res://scripts/electric_hazard.gd" id="5_hazard"]
+[ext_resource type="Texture2D" uid="uid://brpgifaev7v8w" path="res://assets/objects/access_card.png" id="6_pkk2l"]
+[ext_resource type="Script" uid="uid://b0ed244mncbiv" path="res://scripts/stage1.gd" id="7_stage_script"]
+[ext_resource type="Texture2D" uid="uid://ypofx332s5nl" path="res://assets/ui/dialogue_slim.png" id="8_dialog"]
+[ext_resource type="Texture2D" uid="uid://dbttmxjn6i2ea" path="res://assets/objects/maintenance_code_note.png" id="9_code_note"]
+[ext_resource type="Script" uid="uid://bctbpuqtbscqu" path="res://scenes/canvas_layer.gd" id="10_pkk2l"]
+[ext_resource type="Script" uid="uid://bysa25nxq8yj1" path="res://scripts/item_pickup.gd" id="11_pickup_script"]
+[ext_resource type="Texture2D" uid="uid://b7i86yvoguotn" path="res://assets/items/copper_wire.png" id="12_copper_texture"]
+[ext_resource type="Texture2D" uid="uid://cped4rycd2ov" path="res://assets/items/alloy_parts.png" id="13_alloy_texture"]
+[ext_resource type="Texture2D" uid="uid://o8rxwvk2tchs" path="res://assets/items/static_patch.png" id="14_medical_texture"]
+[ext_resource type="Texture2D" uid="uid://uwllrm6rgvn6" path="res://assets/items/energy_cell.png" id="15_energy_texture"]
+
+[sub_resource type="CircleShape2D" id="CollectiblePickupShape"]
+radius = 30.0
+
+[sub_resource type="RectangleShape2D" id="TerminalShape"]
+size = Vector2(90, 70)
+
+[sub_resource type="RectangleShape2D" id="CodeNoteShape"]
+size = Vector2(83, 75)
+
+[sub_resource type="RectangleShape2D" id="DoorShape"]
+size = Vector2(78, 107)
+
+[sub_resource type="CircleShape2D" id="CardShape"]
+radius = 38.0
+
+[sub_resource type="RectangleShape2D" id="HazardShape"]
+size = Vector2(150, 38)
+
+[sub_resource type="RectangleShape2D" id="BoundaryH"]
+size = Vector2(1690, 30)
+
+[sub_resource type="RectangleShape2D" id="BoundaryV"]
+size = Vector2(30, 880)
+
+[sub_resource type="RectangleShape2D" id="ServerBlocker"]
+size = Vector2(190, 115)
+
+[sub_resource type="RectangleShape2D" id="CodeDoorSolidShape"]
+size = Vector2(240, 92)
+
+[sub_resource type="RectangleShape2D" id="DoorSolidShape"]
+size = Vector2(170, 120)
+
+[sub_resource type="CapsuleShape2D" id="PlayerCapsule"]
+radius = 5.1511917
+height = 28.520142
+
+[sub_resource type="CircleShape2D" id="InteractRadius"]
+radius = 76.0
+
+[sub_resource type="StyleBoxFlat" id="TopBarStyle"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.012, 0.045, 0.085, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.72, 0.9, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="ObjectiveButtonNormal"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.012, 0.045, 0.085, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.72, 0.9, 0.95)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="ObjectiveButtonPressed"]
+bg_color = Color(0.05, 0.19, 0.26, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 1, 1, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="ObjectiveButtonHover"]
+bg_color = Color(0.035, 0.12, 0.19, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.92, 1, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="Stage1" type="Node2D" unique_id=600651400]
+y_sort_enabled = true
+script = ExtResource("7_stage_script")
+
+[node name="BG warna" type="ColorRect" parent="." unique_id=25249184]
+z_index = -12
+offset_right = 1684.0
+offset_bottom = 937.0
+color = Color(0.011764706, 0.0627451, 0.2, 1)
+script = ExtResource("2_4jflm")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2082038274]
+z_index = -2
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="WorldObjects" type="Node2D" parent="." unique_id=1632119589]
+y_sort_enabled = true
+
+[node name="CopperWire_01" type="Area2D" parent="WorldObjects" unique_id=639988783]
+position = Vector2(115.00001, 279)
+scale = Vector2(0.57929933, 0.57929933)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+texture_path = "res://assets/items/copper_wire.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/CopperWire_01" unique_id=1990214057]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("12_copper_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CopperWire_01" unique_id=1818444610]
+scale = Vector2(1.4939312, 1.4939312)
+shape = SubResource("CollectiblePickupShape")
+
+[node name="CopperWire_02" type="Area2D" parent="WorldObjects" unique_id=1358567799]
+position = Vector2(1019.0001, 463.00003)
+scale = Vector2(0.6024263, 0.6024263)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+texture_path = "res://assets/items/copper_wire.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/CopperWire_02" unique_id=100840364]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("12_copper_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CopperWire_02" unique_id=57325842]
+scale = Vector2(1.539566, 1.539566)
+shape = SubResource("CollectiblePickupShape")
+
+[node name="CopperWire_03" type="Area2D" parent="WorldObjects" unique_id=258982527]
+position = Vector2(1400, 180)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+texture_path = "res://assets/items/copper_wire.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/CopperWire_03" unique_id=173040290]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("12_copper_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CopperWire_03" unique_id=1327851914]
+shape = SubResource("CollectiblePickupShape")
+
+[node name="CopperWire_04" type="Area2D" parent="WorldObjects" unique_id=1778098166]
+position = Vector2(1415, 555)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+texture_path = "res://assets/items/copper_wire.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/CopperWire_04" unique_id=1356610059]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("12_copper_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CopperWire_04" unique_id=1265036887]
+shape = SubResource("CollectiblePickupShape")
+
+[node name="AlloyParts_01" type="Area2D" parent="WorldObjects" unique_id=1301119653]
+position = Vector2(220, 835)
+scale = Vector2(0.857445, 0.857445)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+item_id = "alloy_parts"
+display_name = "Alloy Parts"
+texture_path = "res://assets/items/alloy_parts.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/AlloyParts_01" unique_id=955699052]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("13_alloy_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/AlloyParts_01" unique_id=208954646]
+scale = Vector2(1.5171278, 1.5171278)
+shape = SubResource("CollectiblePickupShape")
+
+[node name="AlloyParts_02" type="Area2D" parent="WorldObjects" unique_id=1125510052]
+position = Vector2(439, 202)
+scale = Vector2(0.5923779, 0.5923779)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+item_id = "alloy_parts"
+display_name = "Alloy Parts"
+texture_path = "res://assets/items/alloy_parts.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/AlloyParts_02" unique_id=949509969]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("13_alloy_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/AlloyParts_02" unique_id=668288770]
+shape = SubResource("CollectiblePickupShape")
+
+[node name="AlloyParts_03" type="Area2D" parent="WorldObjects" unique_id=23913681]
+position = Vector2(1500, 340)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+item_id = "alloy_parts"
+display_name = "Alloy Parts"
+texture_path = "res://assets/items/alloy_parts.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/AlloyParts_03" unique_id=501559678]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("13_alloy_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/AlloyParts_03" unique_id=1542071930]
+shape = SubResource("CollectiblePickupShape")
+
+[node name="AlloyParts_04" type="Area2D" parent="WorldObjects" unique_id=619592837]
+position = Vector2(889, 764)
+scale = Vector2(0.7323921, 0.7323921)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+item_id = "alloy_parts"
+display_name = "Alloy Parts"
+texture_path = "res://assets/items/alloy_parts.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/AlloyParts_04" unique_id=282289797]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("13_alloy_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/AlloyParts_04" unique_id=1062670637]
+shape = SubResource("CollectiblePickupShape")
+
+[node name="MedicalPatch_01" type="Area2D" parent="WorldObjects" unique_id=882465666]
+position = Vector2(144, 159)
+scale = Vector2(-0.6579782, 0.6579782)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+item_id = "static_patch"
+display_name = "Static Patch"
+texture_path = "res://assets/items/static_patch.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/MedicalPatch_01" unique_id=647415431]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("14_medical_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/MedicalPatch_01" unique_id=2116283067]
+position = Vector2(15.198072, 4.5594215)
+scale = Vector2(1.411741, 1.411741)
+shape = SubResource("CollectiblePickupShape")
+
+[node name="MedicalPatch_02" type="Area2D" parent="WorldObjects" unique_id=2121031368]
+position = Vector2(1500, 500)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+item_id = "static_patch"
+display_name = "Static Patch"
+texture_path = "res://assets/items/static_patch.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/MedicalPatch_02" unique_id=861453425]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("14_medical_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/MedicalPatch_02" unique_id=1980188893]
+shape = SubResource("CollectiblePickupShape")
+
+[node name="EnergyCell_01" type="Area2D" parent="WorldObjects" unique_id=280015884]
+position = Vector2(1095, 165)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11_pickup_script")
+item_id = "energy_cell"
+display_name = "Energy Cell"
+texture_path = "res://assets/items/energy_cell.png"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/EnergyCell_01" unique_id=214775310]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("15_energy_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/EnergyCell_01" unique_id=672700539]
+shape = SubResource("CollectiblePickupShape")
+
+[node name="CodeTerminal" type="Area2D" parent="WorldObjects" unique_id=1151328406]
+position = Vector2(1195, 355)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+prompt_text = "Inspect the control terminal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CodeTerminal" unique_id=532166659]
+shape = SubResource("TerminalShape")
+
+[node name="CodePaper" type="Area2D" parent="WorldObjects" unique_id=685020886]
+position = Vector2(185, 755)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 5
+prompt_text = "Read the maintenance note on the lower-left storage crates"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CodePaper" unique_id=1390070520]
+position = Vector2(177, -632)
+shape = SubResource("CodeNoteShape")
+
+[node name="NoteVisual" type="Sprite2D" parent="WorldObjects/CodePaper" unique_id=1922967020]
+z_index = 3
+position = Vector2(175.15353, -631.9266)
+rotation = 0.061086524
+scale = Vector2(0.008369298, 0.008369298)
+skew = 0.15533431
+texture = ExtResource("9_code_note")
+
+[node name="CodeDoor" type="Area2D" parent="WorldObjects" unique_id=594279768]
+position = Vector2(1463, 697)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 1
+prompt_text = "Enter the 4-digit code at the lower-right door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CodeDoor" unique_id=57134006]
+position = Vector2(-89, 31.5)
+shape = SubResource("DoorShape")
+
+[node name="AccessCard" type="Area2D" parent="WorldObjects" unique_id=664845204]
+position = Vector2(865, 434)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_interactable")
+kind = 2
+prompt_text = "Pick up the Access Card from the central workstation"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/AccessCard" unique_id=597342335]
+scale = Vector2(1.631751, 1.6873559)
+shape = SubResource("CardShape")
+
+[node name="CardVisual" type="Sprite2D" parent="WorldObjects/AccessCard" unique_id=1112760254]
+position = Vector2(-7, -12)
+scale = Vector2(0.10668259, 0.11029085)
+skew = -0.08440459
+texture = ExtResource("6_pkk2l")
+
+[node name="ExitDoor" type="Area2D" parent="WorldObjects" unique_id=1947286489]
+position = Vector2(692, 80)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interactable")
+kind = 3
+prompt_text = "Use the Access Card on the upper security door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/ExitDoor" unique_id=980938337]
+shape = SubResource("DoorShape")
+
+[node name="HazardLeft" type="Area2D" parent="WorldObjects" unique_id=1412232007]
+position = Vector2(420, 760)
+collision_layer = 4
+script = ExtResource("5_hazard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/HazardLeft" unique_id=1603657929]
+position = Vector2(143, 15)
+shape = SubResource("HazardShape")
+
+[node name="HazardCenter" type="Area2D" parent="WorldObjects" unique_id=1413095811]
+position = Vector2(950, 790)
+collision_layer = 4
+script = ExtResource("5_hazard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/HazardCenter" unique_id=594197533]
+position = Vector2(54, -14)
+shape = SubResource("HazardShape")
+
+[node name="HazardRight" type="Area2D" parent="WorldObjects" unique_id=880071755]
+position = Vector2(1330, 470)
+collision_layer = 4
+script = ExtResource("5_hazard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/HazardRight" unique_id=497774187]
+position = Vector2(-110, -29)
+shape = SubResource("HazardShape")
+
+[node name="WorldBounds" type="Node2D" parent="." unique_id=1370551033]
+
+[node name="TopBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=2096456478]
+position = Vector2(835, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/TopBoundary" unique_id=1732867448]
+shape = SubResource("BoundaryH")
+
+[node name="BottomBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1066030550]
+position = Vector2(835, 934)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/BottomBoundary" unique_id=1694021781]
+position = Vector2(0, -8)
+shape = SubResource("BoundaryH")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1270008899]
+position = Vector2(8, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/LeftBoundary" unique_id=1872443381]
+shape = SubResource("BoundaryV")
+
+[node name="RightBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1757273609]
+position = Vector2(1663, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/RightBoundary" unique_id=1639093984]
+shape = SubResource("BoundaryV")
+
+[node name="ServerBlocker" type="StaticBody2D" parent="WorldBounds" unique_id=1124965374]
+position = Vector2(1460, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/ServerBlocker" unique_id=967273734]
+shape = SubResource("ServerBlocker")
+
+[node name="CodeDoorBlocker" type="StaticBody2D" parent="WorldBounds" unique_id=266603770]
+position = Vector2(1463, 697)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/CodeDoorBlocker" unique_id=2016554579]
+position = Vector2(67, 1)
+shape = SubResource("CodeDoorSolidShape")
+
+[node name="ExitDoorBlocker" type="StaticBody2D" parent="WorldBounds" unique_id=1627434901]
+position = Vector2(692, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/ExitDoorBlocker" unique_id=438088684]
+shape = SubResource("DoorSolidShape")
+
+[node name="Blocker1" type="StaticBody2D" parent="WorldBounds" unique_id=409852302]
+visible = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WorldBounds/Blocker1" unique_id=859880374]
+polygon = PackedVector2Array(279, 732, 269, 564, 269, 436, 298, 419, 270, 377, 271, 341, 242, 318, 241, 251, 287, 248, 312, 245, 346, 249, 385, 227, 429, 235, 468, 229, 1369, 237, 1393, 262, 1389, 301, 1386, 445, 1269, 446, 1228, 465, 1166, 484, 1094, 483, 1053, 464, 1038, 448, 1010, 429, 1009, 399, 950, 396, 950, 468, 905, 466, 906, 440, 866, 436, 854, 445, 848, 462, 837, 447, 826, 437, 810, 475, 818, 495, 800, 501, 760, 497, 768, 471, 755, 447, 733, 446, 727, 464, 712, 463, 710, 444, 673, 444, 671, 473, 611, 466, 619, 428, 588, 413, 545, 425, 497, 423, 488, 444, 503, 452, 498, 519, 541, 521, 574, 519, 577, 549, 607, 553, 618, 535, 678, 536, 687, 542, 756, 543, 912, 549, 913, 532, 969, 537, 971, 549, 970, 583, 1052, 586, 1077, 573, 1077, 534, 1182, 531, 1203, 551, 1217, 537, 1245, 560, 1244, 590, 1258, 597, 1314, 556, 1372, 560, 1390, 577, 1401, 637, 1418, 654, 1423, 756, 1406, 749, 1392, 749, 1342, 749)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldBounds" unique_id=1815736982]
+visible = false
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="WorldBounds/StaticBody2D" unique_id=1634750411]
+build_mode = 1
+polygon = PackedVector2Array(123, 636, 51, 643, 12, 565, 22, 451, 55, 442, 93, 472, 117, 474)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="WorldBounds/StaticBody2D" unique_id=837259210]
+build_mode = 1
+polygon = PackedVector2Array(76, 463, 166, 384, 164, 316, 125, 301, 124, 252, 81, 260, 88, 199, 124, 172, 161, 163, 160, 134, 245, 134, 266, 145, 334, 141, 346, 151, 382, 149, 391, 142, 424, 141, 417, 164, 412, 185, 447, 201, 466, 235, 511, 220, 493, 0, 9, 18, 21, 466)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WorldBounds/StaticBody2D" unique_id=1236308359]
+build_mode = 1
+polygon = PackedVector2Array(247, 908, 238, 828, 180, 753, 76, 690, 0, 701, 23, 912)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1383658470]
+z_index = 100
+y_sort_enabled = true
+position = Vector2(285, 800)
+scale = Vector2(1.2353964, 1.2353964)
+script = ExtResource("3_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1312342960]
+position = Vector2(0, -48)
+scale = Vector2(0.38, 0.38)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+frame_progress = 0.2594997
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=454832894]
+position = Vector2(0.8094568, -28.331007)
+scale = Vector2(1.885678, 0.90822256)
+shape = SubResource("PlayerCapsule")
+
+[node name="InteractionArea" type="Area2D" parent="Player" unique_id=1402546631]
+visible = false
+position = Vector2(0, -15)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractionArea" unique_id=333646824]
+position = Vector2(3.2377415, -27.901226)
+scale = Vector2(0.6631406, 0.78528917)
+shape = SubResource("InteractRadius")
+
+[node name="DamageCooldown" type="Timer" parent="Player" unique_id=1760602094]
+wait_time = 1.25
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=722309735]
+position = Vector2(0, -25)
+zoom = Vector2(1.25, 1.25)
+limit_left = 0
+limit_top = 0
+limit_right = 1671
+limit_bottom = 941
+position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=681827032]
+visible = false
+script = ExtResource("10_pkk2l")
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1940771388]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LivesPanel" type="PanelContainer" parent="CanvasLayer/HUD" unique_id=746708846]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 226.0
+offset_bottom = 74.0
+theme_override_styles/panel = SubResource("TopBarStyle")
+
+[node name="LivesLabel" type="Label" parent="CanvasLayer/HUD/LivesPanel" unique_id=209420779]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+text = "LIVES  ♥ ♥ ♥"
+vertical_alignment = 1
+
+[node name="ObjectiveButton" type="Button" parent="CanvasLayer/HUD" unique_id=1950339319]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -215.0
+offset_top = 14.0
+offset_right = 215.0
+offset_bottom = 74.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.35, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("ObjectiveButtonNormal")
+theme_override_styles/pressed = SubResource("ObjectiveButtonPressed")
+theme_override_styles/hover = SubResource("ObjectiveButtonHover")
+text = "MISSION OBJECTIVE     [TAB]"
+
+[node name="AccessCardPanel" type="PanelContainer" parent="CanvasLayer/HUD" unique_id=1009836152]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -286.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 74.0
+theme_override_styles/panel = SubResource("TopBarStyle")
+
+[node name="CardHBox" type="HBoxContainer" parent="CanvasLayer/HUD/AccessCardPanel" unique_id=1009836156]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CardIcon" type="Label" parent="CanvasLayer/HUD/AccessCardPanel/CardHBox" unique_id=1009836153]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.91, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "▣"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardInfo" type="VBoxContainer" parent="CanvasLayer/HUD/AccessCardPanel/CardHBox" unique_id=1009836157]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="CardTitle" type="Label" parent="CanvasLayer/HUD/AccessCardPanel/CardHBox/CardInfo" unique_id=1009836154]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57, 0.77, 0.89, 1)
+theme_override_font_sizes/font_size = 11
+text = "ACCESS CARD"
+
+[node name="ItemLabel" type="Label" parent="CanvasLayer/HUD/AccessCardPanel/CardHBox/CardInfo" unique_id=1009836155]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "NOT FOUND"
+
+[node name="PromptPanel" type="PanelContainer" parent="CanvasLayer/HUD" unique_id=61418224]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -108.0
+offset_right = 300.0
+offset_bottom = -62.0
+theme_override_styles/panel = SubResource("TopBarStyle")
+
+[node name="PromptLabel" type="Label" parent="CanvasLayer/HUD/PromptPanel" unique_id=418766979]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueFrame" type="TextureRect" parent="CanvasLayer/HUD" unique_id=76499342]
+visible = false
+z_index = 20
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -510.0
+offset_top = -220.0
+offset_right = 510.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("8_dialog")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpeakerLabel" type="Label" parent="CanvasLayer/HUD/DialogueFrame" unique_id=1050679832]
+layout_mode = 1
+offset_left = 146.0
+offset_top = 46.0
+offset_right = 590.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.3, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "SHIP AI"
+
+[node name="DialogueLabel" type="Label" parent="CanvasLayer/HUD/DialogueFrame" unique_id=1330255755]
+layout_mode = 1
+offset_left = 93.0
+offset_top = 97.0
+offset_right = 909.0
+offset_bottom = 181.0
+theme_override_colors/font_color = Color(0.88, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Dialogue..."
+autowrap_mode = 3
+
+[node name="ObjectivePanel" type="Control" parent="CanvasLayer/HUD" unique_id=481891926]
+z_index = 60
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ObjectiveDimmer" type="ColorRect" parent="CanvasLayer/HUD/ObjectivePanel" unique_id=481891927]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.005, 0.015, 0.035, 0.78)
+
+[node name="ObjectiveFrame" type="TextureRect" parent="CanvasLayer/HUD/ObjectivePanel" unique_id=481891928]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -114.0
+offset_right = 460.0
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_dialog")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ObjectiveTitle" type="Label" parent="CanvasLayer/HUD/ObjectivePanel/ObjectiveFrame" unique_id=481891929]
+layout_mode = 1
+offset_left = 119.0
+offset_top = 41.0
+offset_right = 793.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.3, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "OBJECTIVE"
+
+[node name="ObjectiveText" type="Label" parent="CanvasLayer/HUD/ObjectivePanel/ObjectiveFrame" unique_id=481891930]
+layout_mode = 1
+offset_left = 75.0
+offset_top = 94.0
+offset_right = 849.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(0.9, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Find the access code that's somewhere in this facility"
+autowrap_mode = 3
+
+[node name="ObjectiveCloseButton" type="Button" parent="CanvasLayer/HUD/ObjectivePanel/ObjectiveFrame" unique_id=481891931]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -115.0
+offset_top = 18.0
+offset_right = -25.0
+offset_bottom = 52.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "CLOSE  X"
+
+[node name="CodePanel" type="PanelContainer" parent="CanvasLayer/HUD" unique_id=381891926]
+z_index = 80
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -150.0
+offset_right = 220.0
+offset_bottom = 150.0
+theme_override_styles/panel = SubResource("TopBarStyle")
+
+[node name="CodeVBox" type="VBoxContainer" parent="CanvasLayer/HUD/CodePanel" unique_id=1948740770]
+layout_mode = 2
+
+[node name="CodeTitle" type="Label" parent="CanvasLayer/HUD/CodePanel/CodeVBox" unique_id=1452606725]
+layout_mode = 2
+text = "SECURITY ACCESS CODE"
+horizontal_alignment = 1
+
+[node name="CodeHint" type="Label" parent="CanvasLayer/HUD/CodePanel/CodeVBox" unique_id=105275957]
+layout_mode = 2
+text = "Find the handwritten maintenance note, then enter its 4-digit code."
+autowrap_mode = 3
+
+[node name="CodeInput" type="LineEdit" parent="CanvasLayer/HUD/CodePanel/CodeVBox" unique_id=22523827]
+layout_mode = 2
+placeholder_text = "0000"
+alignment = 1
+max_length = 4
+
+[node name="CodeButtons" type="HBoxContainer" parent="CanvasLayer/HUD/CodePanel/CodeVBox" unique_id=341181250]
+layout_mode = 2
+alignment = 1
+
+[node name="SubmitCodeButton" type="Button" parent="CanvasLayer/HUD/CodePanel/CodeVBox/CodeButtons" unique_id=922581928]
+layout_mode = 2
+text = "SUBMIT"
+
+[node name="CancelCodeButton" type="Button" parent="CanvasLayer/HUD/CodePanel/CodeVBox/CodeButtons" unique_id=1912575000]
+layout_mode = 2
+text = "CANCEL"
+
+[node name="GameOverPanel" type="PanelContainer" parent="CanvasLayer/HUD" unique_id=606393227]
+visible = false
+z_index = 90
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -150.0
+offset_right = 260.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("TopBarStyle")
+
+[node name="GameOverVBox" type="VBoxContainer" parent="CanvasLayer/HUD/GameOverPanel" unique_id=1065068108]
+layout_mode = 2
+
+[node name="GameOverTitle" type="Label" parent="CanvasLayer/HUD/GameOverPanel/GameOverVBox" unique_id=120255191]
+layout_mode = 2
+text = "SYSTEM FAILURE"
+horizontal_alignment = 1
+
+[node name="GameOverText" type="Label" parent="CanvasLayer/HUD/GameOverPanel/GameOverVBox" unique_id=674821248]
+layout_mode = 2
+text = "The Last Ark has been lost. Restart the mission from the beginning."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/HUD/GameOverPanel/GameOverVBox" unique_id=1525841961]
+layout_mode = 2
+text = "RESTART MISSION"
